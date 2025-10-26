@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3/4 Media - Développement des Talents Kimbanguistes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a4d1e;
+            --primary-light: #4a7856;
+            --primary-dark: #0d2d12;
+            --accent-color: #3a913f;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #333333;
+            --text-color: #2d3748;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, #e8f5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .logo-subtext {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--white);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        nav a:hover:after {
+            width: 80%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 77, 30, 0.85), rgba(13, 45, 18, 0.9)), url('1000009003.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-dark);
+            position: relative;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .creator-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(26, 77, 30, 0.9));
+            color: var(--white);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .about-image:hover .creator-info {
+            transform: translateY(0);
+        }
+
+        .creator-info h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* Owner Section */
+        .owner {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .owner-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .owner-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--white);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .owner-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .owner-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .owner-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .owner-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        /* Media Section */
+        .media {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .media-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .media-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .media-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .media-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .media-card:hover .media-image img {
+            transform: scale(1.1);
+        }
+
+        .media-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .media-content {
+            padding: 25px;
+        }
+
+        .media-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Voting Section */
+        .voting {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .voting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .vote-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .vote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .vote-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vote-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .vote-card:hover .vote-image img {
+            transform: scale(1.05);
+        }
+
+        .vote-content {
+            padding: 20px;
+        }
+
+        .vote-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .vote-content p {
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .vote-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .vote-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Like Button */
+        .like-btn {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .like-btn:hover {
+            background-color: rgba(26, 77, 30, 0.1);
+        }
+
+        .like-btn.liked {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .like-btn.liked i {
+            animation: heartBeat 0.5s;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .vote-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .like-count {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-left: 5px;
+        }
+
+        /* Alliance Section */
+        .alliance {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .alliance-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .alliance-logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .alliance-logo i {
+            font-size: 4rem;
+            color: var(--white);
+        }
+
+        .alliance-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .alliance-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(26, 77, 30, 0.8));
+            padding: 20px;
+            color: var(--white);
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-light);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(26, 77, 30, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            padding: 0 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-light);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal h3 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+
+            .contact-content {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                flex-wrap: wrap;
+            }
+
+            .footer-column {
+                flex: 0 0 50%;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .footer-column {
+                flex: 0 0 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--primary-dark);
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .vote-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .vote-btn, .like-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">3/4</div>
+                    <div>
+                        <div class="logo-text">3/4 MEDIA</div>
+                        <div class="logo-subtext">Développement des Talents Kimbanguistes</div>
+                    </div>
+                </div>
+                <button class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#apropos">À Propos</a></li>
+                        <li><a href="#media">Nos Médias</a></li>
+                        <li><a href="#vote">Votez</a></li>
+                        <li><a href="#alliance">Alliance</a></li>
+                        <li><a href="#galerie">Galerie</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Révélons les Talents Kimbanguistes</h1>
+                <p>3/4 Media est une plateforme dédiée à la découverte, la formation et la promotion des jeunes talents kimbanguistes à travers le monde.</p>
+                <a href="#apropos" class="btn">Découvrir Notre Mission</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="apropos">
+        <div class="container">
+            <h2 class="section-title">À Propos de 3/4 Media</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Notre Mission</h2>
+                    <p>3/4 Media est une organisation médiatique innovante qui a pour objectif principal d'identifier, former et promouvoir les jeunes talents kimbanguistes à travers le monde. Nous croyons en la puissance des médias pour transformer des vies et inspirer des communautés entières.</p>
+                    <p>Notre approche unique combine formation technique, développement spirituel et opportunités de mise en pratique pour permettre à ces jeunes de s'épanouir pleinement dans leurs domaines de prédilection.</p>
+                    <p>Nous opérons à travers différents canaux médiatiques pour atteindre un public diversifié et partager les richesses culturelles et spirituelles de la communauté kimbanguiste.</p>
+                    <a href="#media" class="btn">Découvrir Nos Médias</a>
+                </div>
+                <div class="about-image">
+                    <img src="1000009003.jpg" alt="Équipe 3/4 Media">
+                    <div class="creator-info">
+                        <h4>Créé par l'équipe 3/4 Media</h4>
+                        <p>Photographie: Jean Kimbangu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Owner Section -->
+    <section class="owner">
+        <div class="container">
+            <div class="owner-content">
+                <div class="owner-photo">
+                    <img src="22.jpg" alt="Propriétaire de 3/4 Media">
+                </div>
+                <h2>Aubrey Kieto</h2>
+                <h3>Fondateur & Propriétaire de 3/4 Media</h3>
+                <p>Visionnaire et passionné par le développement des jeunes talents, Aubrey Kieto a créé 3/4 Media pour offrir une plateforme d'expression et de formation aux jeunes kimbanguistes du monde entier.</p>
+                <a href="#contact" class="btn">Contactez-moi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <section class="media" id="media">
+        <div class="container">
+            <h2 class="section-title">Nos Médias</h2>
+            <div class="media-grid">
+                <div class="media-card">
+                    <div class="media-image">
+                        <img src="1000009003.jpg" alt="Radio 3/4">
+                        <div class="media-badge">En Ligne</div>
+                    </div>
+                    <div class="media-content">
+                        <h3>Radio 3/4</h3>
+                        <p>Notre station de radio diffuse des programmes éducatifs, culturels et spirituels 24h/24. Elle offre une plateforme aux jeunes talents pour s'exprimer et partager leurs créations.</p>
+                        <div class="creator-info-small">
+                            <p><strong>Directeur:</strong> Samuel Kimbangu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="media-card">
+                    <div class="media-image">
+                        <img src="GG.jpeg" alt="Télévision 3/4">
+                        <div class="media-badge">En Développement</div>
+                    </div>
+                    <div class="media-content">
+                        <h3>Télévision Ratelki</h3>
+                        <p>Notre chaîne de télévision produit et diffuse des documentaires, reportages et émissions mettant en valeur les talents kimbanguistes et leurs réalisations.</p>
+                        <div class="creator-info-small">
+                            <p><strong>Direction:</strong>Kinshasa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="media-card">
+                    <div class="media-image">
+                        <img src="1000009003.jpg" alt="Presse 3/4">
+                        <div class="media-badge">Nouveau</div>
+                    </div>
+                    <div class="media-content">
+                        <h3>Presse 3/4</h3>
+                        <p>Notre magazine et portail en ligne publient des articles, interviews et analyses qui mettent en lumière les talents émergents et les initiatives communautaires.</p>
+                        <div class="creator-info-small">
+                            <p><strong>Rédacteur en chef:</strong> Paul Diangienda</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="media-card">
+                    <div class="media-image">
+                        <img src="louis.jpg" alt="Digital 3/4">
+                        <div class="media-badge">Populaire</div>
+                    </div>
+                    <div class="media-content">
+                        <h3>Digital 3/4</h3>
+                        <p>Notre plateforme numérique propose des contenus exclusifs, formations en ligne et réseaux sociaux pour connecter et inspirer la jeunesse kimbanguiste mondiale.</p>
+                        <div class="creator-info-small">
+                            <p><strong>Responsable:</strong>Okudi Louis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voting Section -->
+    <section class="voting" id="vote">
+        <div class="container">
+            <h2 class="section-title">Votez pour Vos Talents Préférés</h2>
+            <div class="voting-grid">
+                <div class="vote-card">
+                    <div class="vote-image">
+                        <img src="H.jpg" alt="David Kimbangu">
+                    </div>
+                    <div class="vote-content">
+                        <h3>David Kimbangu</h3>
+                        <p>Chanteur et compositeur talentueux, spécialiste de la musique gospel moderne.</p>
+                        <div class="vote-actions">
+                            <button class="vote-btn" data-name="David Kimbangu">Voter</button>
+                            <button class="like-btn" data-id="david">
+                                <i class="far fa-heart"></i> <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="vote-card">
+                    <div class="vote-image">
+                        <img src="1000009004.jpg" alt="Sarah Nkamba">
+                    </div>
+                    <div class="vote-content">
+                        <h3>Sarah Nkamba</h3>
+                        <p>Chanteur et compositeur talentueux, spécialiste de la musique gospel moderne.</p>
+                        <div class="vote-actions">
+                            <button class="vote-btn" data-name="Sarah Nkamba">Voter</button>
+                            <button class="like-btn" data-id="sarah">
+                                <i class="far fa-heart"></i> <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="vote-card">
+                    <div class="vote-image">
+                        <img src="ll.jpg" alt="Joseph Diangienda">
+                    </div>
+                    <div class="vote-content">
+                        <h3>Joseph Diangienda</h3>
+                        <p>Chanteur et compositeur talentueux, spécialiste de la musique gospel moderne.</p>
+                        <div class="vote-actions">
+                            <button class="vote-btn" data-name="Joseph Diangienda">Voter</button>
+                            <button class="like-btn" data-id="joseph">
+                                <i class="far fa-heart"></i> <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="vote-card">
+                    <div class="vote-image">
+                        <img src="SS.jpg" alt="Lucie Kisolokele">
+                    </div>
+                    <div class="vote-content">
+                        <h3>Lucie Kisolokele</h3>
+                        <p>Chanteur et compositeur talentueux, spécialiste de la musique gospel moderne.</p>
+                        <div class="vote-actions">
+                            <button class="vote-btn" data-name="Lucie Kisolokele">Voter</button>
+                            <button class="like-btn" data-id="lucie">
+                                <i class="far fa-heart"></i> <span class="like-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alliance Section -->
+    <section class="alliance" id="alliance">
+        <div class="container">
+            <h2 class="section-title">Notre Alliance avec Simon Kimbangu</h2>
+            <div class="alliance-content">
+                <div class="alliance-logo">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h2>Inspirés par la Vision de Simon Kimbangu</h2>
+                <p>Notre travail s'inscrit dans la continuité de la vision de Simon Kimbangu, qui a toujours valorisé l'éducation, le développement personnel et l'épanouissement de la jeunesse. Nous nous engageons à perpétuer ces valeurs à travers nos activités médiatiques.</p>
+                <p>L'alliance avec l'héritage de Simon Kimbangu nous guide dans notre mission d'élever et d'inspirer la prochaine génération de leaders kimbanguistes, en leur offrant les outils et plateformes nécessaires pour briller.</p>
+                <a href="#contact" class="btn">Rejoindre Notre Mission</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galerie">
+        <div class="container">
+            <h2 class="section-title">Galerie</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="1.jpg" alt="Jeune musicien">
+                    <div class="gallery-overlay">
+                        <h3>Jeune Musicien</h3>
+                        <p>Par: Équipe 3/4 Media</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="2.jpg" alt="Événement culturel">
+                    <div class="gallery-overlay">
+                        <h3>Événement Culturel</h3>
+                        <p>Photo: Lucie Kisolokele</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="3.jpg" alt="Formation médiatique">
+                    <div class="gallery-overlay">
+                        <h3>Formation Médiatique</h3>
+                        <p>Par: Équipe 3/4 Media</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="4.jpg" alt="Production télévisuelle">
+                    <div class="gallery-overlay">
+                        <h3>Production Télévisuelle</h3>
+                        <p>Par: Équipe 3/4 Media</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-Nous</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Travaillons Ensemble</h3>
+                    <p>Vous êtes un jeune talent kimbanguiste? Vous souhaitez collaborer avec nous ou soutenir notre mission? N'hésitez pas à nous contacter.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Adresse</h4>
+                                <p>123 Avenue Kimbangu, Kinshasa, RDC</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Téléphone</h4>
+                                <p>+243 0978042366</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contact@3-4media.org</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nom Complet</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Adresse Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Sujet</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Envoyer le Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>3/4 Media</h3>
+                    <p>Plateforme médiatique dédiée au développement des jeunes talents kimbanguistes à travers le monde.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#apropos">À Propos</a></li>
+                        <li><a href="#media">Nos Médias</a></li>
+                        <li><a href="#vote">Votez</a></li>
+                        <li><a href="#alliance">Alliance</a></li>
+                        <li><a href="#galerie">Galerie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Nos Médias</h3>
+                    <ul>
+                        <li><a href="#">Radio 3/4</a></li>
+                        <li><a href="#">Télévision 3/4</a></li>
+                        <li><a href="#">Presse 3/4</a></li>
+                        <li><a href="#">Digital 3/4</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Avenue Kimbangu, Kinshasa</li>
+                        <li><i class="fas fa-phone"></i> +243 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> contact@3-4media.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 3/4 Media. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vote Modal -->
+    <div class="modal" id="voteModal">
+        <div class="modal-content">
+            <h3>Merci pour votre soutien!</h3>
+            <p>Le vote n'est pas encore disponible pour le moment. Nous travaillons à mettre en place ce système prochainement.</p>
+            <button class="close-modal">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+
+        // Form Submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message! Nous vous contacterons bientôt.');
+            this.reset();
+        });
+
+        // Voting System
+        const voteButtons = document.querySelectorAll('.vote-btn');
+        const voteModal = document.getElementById('voteModal');
+        const closeModal = document.querySelector('.close-modal');
+
+        voteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const talentName = this.getAttribute('data-name');
+                voteModal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', function() {
+            voteModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === voteModal) {
+                voteModal.style.display = 'none';
+            }
+        });
+
+        // Like System
+        const likeButtons = document.querySelectorAll('.like-btn');
+        
+        // Initialize likes from localStorage or set to 0
+        likeButtons.forEach(button => {
+            const talentId = button.getAttribute('data-id');
+            const likeCount = button.querySelector('.like-count');
+            
+            // Get stored likes or initialize to 0
+            let likes = localStorage.getItem(`likes-${talentId}`) || 0;
+            likeCount.textContent = likes;
+            
+            // Check if user has already liked this talent
+            const hasLiked = localStorage.getItem(`liked-${talentId}`);
+            if (hasLiked) {
+                button.classList.add('liked');
+                button.querySelector('i').className = 'fas fa-heart';
+            }
+        });
+
+        // Handle like button clicks
+        likeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const talentId = this.getAttribute('data-id');
+                const likeCount = this.querySelector('.like-count');
+                let likes = parseInt(localStorage.getItem(`likes-${talentId}`) || 0);
+                
+                // Check if user has already liked this talent
+                const hasLiked = localStorage.getItem(`liked-${talentId}`);
+                
+                if (hasLiked) {
+                    // Unlike
+                    likes--;
+                    localStorage.removeItem(`liked-${talentId}`);
+                    this.classList.remove('liked');
+                    this.querySelector('i').className = 'far fa-heart';
+                } else {
+                    // Like
+                    likes++;
+                    localStorage.setItem(`liked-${talentId}`, 'true');
+                    this.classList.add('liked');
+                    this.querySelector('i').className = 'fas fa-heart';
+                }
+                
+                // Update count in storage and display
+                localStorage.setItem(`likes-${talentId}`, likes);
+                likeCount.textContent = likes;
+            });
+        });
+    </script>
+</body>
+</html>
